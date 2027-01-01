@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily tasks</title>
+<meta name="claude:search" content="A daily task checklist. Add tasks for any day, tick them off, and look back through the week to see what got done. A neon futuristic city to-do list with moving traffic and day planner.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f1ee;--card:#fff;--ink:#12332d;--mute:#557069;--line:#cbdbd5;--accent:#f2a900;--done:#17705c;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e211d;--card:#17302a;--ink:#e6f2ee;--mute:#98b5ac;--line:#2d4a42;--done:#58c7a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e211d;--card:#17302a;--ink:#e6f2ee;--mute:#98b5ac;--line:#2d4a42;--done:#58c7a8;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.5rem 1rem}
+h1{font-size:clamp(2.4rem,11vw,3.6rem);line-height:1;margin:0}
+p{color:var(--mute);margin:.5rem 0 1.25rem}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#week{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+#week button{border:1px solid var(--line);border-radius:2rem;padding:.4rem 0;font-size:.8rem;background:linear-gradient(to top,color-mix(in srgb,var(--done) 35%,transparent) var(--p),transparent var(--p))}
+#week button[aria-current]{border:2px solid var(--accent);font-weight:700}
+#week b{display:block;font-size:1.1rem}
+nav{display:flex;justify-content:space-between;margin:.5rem 0 1rem;color:var(--mute)}
+form{display:flex;gap:.5rem}
+input[type=text]{flex:1;min-width:0;padding:.75rem 1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--card)}
+form button{background:var(--accent);color:#12332d;font-weight:700;border-radius:.75rem;padding:0 1.25rem}
+ul{list-style:none;padding:0}
+li{display:flex;align-items:center;gap:.75rem;background:var(--card);border-radius:.75rem;padding:.8rem 1rem;margin-bottom:.5rem}
+label{display:flex;gap:.75rem;align-items:center;flex:1;min-width:0;overflow-wrap:anywhere}
+input[type=checkbox]{width:1.5rem;height:1.5rem;flex:none;accent-color:var(--done)}
+input:checked+span{text-decoration:line-through;color:var(--mute)}
+li button{color:var(--mute);font-size:.85rem}
+#msg{color:var(--mute)}
+
+/* neon city theme */
+:root,:root[data-theme]{--bg:#0a0820;--card:#15123a;--ink:#eafcff;--mute:#a9b6e8;--line:#3a2f7a;--accent:#ff3fb4;--done:#22e6f0;color-scheme:dark}
+body{min-height:100vh;font-family:"Chakra Petch",system-ui,sans-serif;background:linear-gradient(#0a0820 40%,#2a0f55) fixed var(--bg)}
+main{position:relative;z-index:1;padding-bottom:12rem}
+h1{text-shadow:0 0 8px var(--done),0 0 24px var(--done)}
+#week button,li,input[type=text]{background-color:#15123ae6;border:1px solid var(--done);box-shadow:0 0 10px #22e6f066}
+#week button[aria-current],form button{border:2px solid var(--accent);box-shadow:0 0 14px var(--accent)}
+form button{background:var(--accent);color:#14041f}
+.city{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.skyline{position:absolute;bottom:0;left:0;right:0;height:11rem;display:flex;align-items:flex-end;gap:4px}
+.skyline i{flex:1;border-top:2px solid var(--c);box-shadow:0 -4px 14px -4px var(--c);background:repeating-linear-gradient(90deg,#0d0a26 0 5px,transparent 5px 11px),repeating-linear-gradient(#0d0a26 0 8px,var(--c) 8px 11px);opacity:.55}
+.car{position:absolute;left:0;width:34px;height:6px;border-radius:6px;background:var(--c);box-shadow:0 0 12px var(--c),-26px 0 18px -2px var(--c);animation:fly var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes fly{from{transform:translateX(-80px)}to{transform:translateX(calc(100vw + 80px))}}
+.car.back{animation-direction:reverse;box-shadow:0 0 12px var(--c),26px 0 18px -2px var(--c)}
+@media (prefers-reduced-motion:reduce){.car{display:none}}
+.pilot{position:absolute;z-index:1;bottom:env(safe-area-inset-bottom,0);left:0;width:min(47vw,14rem);filter:drop-shadow(0 0 8px #22e6f099);animation:hover 3s ease-in-out infinite alternate}
+.pilot.boy{left:auto;right:0;animation-delay:-1.5s}
+@keyframes hover{to{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.pilot{animation:none}}
+#gate{position:fixed;inset:0;z-index:5;overflow:auto;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:flex-end;gap:1rem;padding:5rem 1rem 1rem;background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/47px 53px,linear-gradient(#050316,#1b0b45)}
+#gate[hidden],#bad[hidden]{display:none}
+#login{display:grid;gap:.75rem;width:min(100%,19rem);padding:1.25rem;background:#15123a;border:2px solid #7dff8a;border-radius:1rem;box-shadow:0 0 22px #7dff8a88}
+#login h2{margin:0}
+#login input{width:100%;padding:.65rem .8rem;background:#0a0820;border:1px solid #22e6f0;border-radius:.5rem;color:#eafcff}
+#login button{background:#7dff8a;color:#07200c;font-weight:700;border-radius:.5rem;padding:.65rem}
+.pw{position:relative;display:block}
+#login #pass{color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent}
+#pass::placeholder{-webkit-text-fill-color:#a9b6e8;color:#a9b6e8}
+#aliens{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);pointer-events:none;white-space:nowrap}
+.ufo{position:absolute;pointer-events:none;filter:drop-shadow(0 0 8px var(--c));animation:ufo 7s ease-in-out infinite alternate}
+@keyframes ufo{to{transform:translate(1rem,1rem) rotate(8deg)}}
+#bad{width:11rem;text-align:center}
+#say{position:relative;margin:0 0 1rem;padding:.7rem;background:#fff;color:#111;border:3px solid #111;border-radius:1.2rem;font-weight:700;text-shadow:none}
+#say::after{content:"";position:absolute;left:45%;top:100%;border:.6rem solid transparent;border-top-color:#fff}
+#bad svg{width:8rem}
+#brow{transition:transform .3s}
+.raise #brow{transform:translateY(-9px) rotate(-8deg);transform-origin:80px 45px}
+.angry #brow{transform:rotate(-20deg);transform-origin:78px 46px}
+.angry #brow2{transform:rotate(20deg);transform-origin:42px 46px}
+.angry .face{fill:#e06666}
+.rage,.angry .calm{display:none}
+.angry .rage{display:inline}
+#hello{position:fixed;z-index:6;top:40%;left:1rem;right:1rem;text-align:center;font-size:1.8rem;font-weight:700;background:#15123a;border:2px solid #7dff8a;border-radius:1rem;padding:1.5rem;box-shadow:0 0 25px #7dff8a}
+#hello:empty{display:none}
+@media (prefers-reduced-motion:reduce){.ufo{animation:none}}
+main{padding-top:6.5rem}
+#logout{position:absolute;top:.75rem;right:1rem;width:5rem;height:5rem;border-radius:50%;font-weight:700;font-size:.9rem;color:#241a4d;background:radial-gradient(circle at 28% 28%,#c9c4f2 0 .45rem,transparent .5rem),radial-gradient(circle at 70% 76%,#c9c4f2 0 .6rem,transparent .65rem),radial-gradient(circle at 78% 26%,#c9c4f2 0 .25rem,transparent .3rem),#f4f1ff;box-shadow:0 0 14px #bff6ff,0 0 34px #22e6f099}
+#logout:hover{box-shadow:0 0 18px #ff3fb4,0 0 44px #ff3fb4aa}
+</style>
+</head>
+<body>
+<div class="city"><svg class="pilot" viewBox="0 0 220 150" role="img" aria-label="A woman in a flying vehicle looking at you">
+<path d="M80 62Q76 18 110 18T140 62L146 96H74Z" fill="#6d4bd8"/>
+<path d="M84 104Q86 78 110 78T136 104Z" fill="#22344f"/>
+<rect x="104" y="66" width="12" height="16" fill="#d99a7c"/>
+<ellipse cx="110" cy="50" rx="21" ry="24" fill="#e8ae8c"/>
+<path d="M88 50Q86 24 110 24T133 50Q119 47 112 34Q103 47 88 50Z" fill="#6d4bd8"/>
+<g fill="#1b1030"><circle cx="102" cy="52" r="2.8"/><circle cx="119" cy="52" r="2.8"/></g>
+<path d="M97 45h10M114 45h10M103 63q7 5 14 0" stroke="#1b1030" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M68 98Q110 34 152 98" fill="#22e6f022" stroke="#22e6f0" stroke-width="2"/>
+<path d="M14 104Q40 92 70 96H152Q194 98 212 112Q188 134 150 134H62Q28 130 14 104Z" fill="#2b2168" stroke="#ff3fb4" stroke-width="3"/>
+<path d="M36 112H188" stroke="#22e6f0" stroke-width="4" stroke-linecap="round"/>
+<g fill="#22e6f0"><ellipse cx="66" cy="141" rx="18" ry="5"/><ellipse cx="154" cy="141" rx="18" ry="5"/></g>
+</svg><svg class="pilot boy" viewBox="0 0 220 150" role="img" aria-label="A boy in a flying vehicle looking at you">
+<path d="M84 104Q86 78 110 78T136 104Z" fill="#7a2456"/>
+<rect x="104" y="66" width="12" height="16" fill="#d99a7c"/>
+<ellipse cx="110" cy="50" rx="21" ry="24" fill="#e8ae8c"/>
+<path d="M87 48L85 28L97 32L104 20L113 29L128 22L126 34L137 40L132 49Q124 36 110 38T87 48Z" fill="#1f9fd0"/>
+<g fill="#1b1030"><circle cx="102" cy="52" r="2.8"/><circle cx="119" cy="52" r="2.8"/></g>
+<path d="M97 45h10M114 45h10M103 63q7 5 14 0" stroke="#1b1030" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M68 98Q110 34 152 98" fill="#22e6f022" stroke="#22e6f0" stroke-width="2"/>
+<path d="M14 104Q40 92 70 96H152Q194 98 212 112Q188 134 150 134H62Q28 130 14 104Z" fill="#123a55" stroke="#22e6f0" stroke-width="3"/>
+<path d="M36 112H188" stroke="#22e6f0" stroke-width="4" stroke-linecap="round"/>
+<g fill="#22e6f0"><ellipse cx="66" cy="141" rx="18" ry="5"/><ellipse cx="154" cy="141" rx="18" ry="5"/></g>
+</svg><div class="skyline" aria-hidden="true"><i style="--c:#22e6f0;height:65%"></i><i style="--c:#ff3fb4;height:73%"></i><i style="--c:#8f6bff;height:48%"></i><i style="--c:#22e6f0;height:85%"></i><i style="--c:#ff3fb4;height:96%"></i><i style="--c:#8f6bff;height:54%"></i><i style="--c:#22e6f0;height:46%"></i><i style="--c:#ff3fb4;height:43%"></i><i style="--c:#8f6bff;height:37%"></i><i style="--c:#22e6f0;height:86%"></i><i style="--c:#ff3fb4;height:72%"></i><i style="--c:#8f6bff;height:42%"></i><i style="--c:#22e6f0;height:63%"></i><i style="--c:#ff3fb4;height:81%"></i></div><b class="car" style="--c:#22e6f0;top:4%;--t:9s;--d:-0s"></b><b class="car back" style="--c:#ff3fb4;top:14%;--t:13s;--d:-2s"></b><b class="car" style="--c:#8f6bff;top:62%;--t:11s;--d:-4s"></b><b class="car back" style="--c:#22e6f0;top:72%;--t:8s;--d:-6s"></b><b class="car" style="--c:#ff3fb4;top:80%;--t:15s;--d:-8s"></b></div>
+<div id="gate">
+<svg class="ufo" aria-hidden="true" viewBox="0 0 100 90" style="left:3%;top:3%;width:6rem;--c:#7dff8a;animation-delay:-0s"><path d="M34 42L18 88H82L66 42Z" fill="var(--c)" opacity=".18"/><path d="M32 30Q34 6 50 6T68 30Z" fill="#bff6ff"/><ellipse cx="50" cy="36" rx="46" ry="14" fill="#8d86c9"/><ellipse cx="50" cy="32" rx="30" ry="7" fill="#c9c4f2"/><g fill="var(--c)"><circle cx="18" cy="38" r="4"/><circle cx="38" cy="44" r="4"/><circle cx="62" cy="44" r="4"/><circle cx="82" cy="38" r="4"/></g></svg><svg class="ufo" aria-hidden="true" viewBox="0 0 100 90" style="left:70%;top:2%;width:7rem;--c:#ff3fb4;animation-delay:-3s"><path d="M34 42L18 88H82L66 42Z" fill="var(--c)" opacity=".18"/><path d="M32 30Q34 6 50 6T68 30Z" fill="#bff6ff"/><ellipse cx="50" cy="36" rx="46" ry="14" fill="#8d86c9"/><ellipse cx="50" cy="32" rx="30" ry="7" fill="#c9c4f2"/><g fill="var(--c)"><circle cx="18" cy="38" r="4"/><circle cx="38" cy="44" r="4"/><circle cx="62" cy="44" r="4"/><circle cx="82" cy="38" r="4"/></g></svg><svg class="ufo" aria-hidden="true" viewBox="0 0 100 90" style="left:38%;top:8%;width:4rem;--c:#22e6f0;animation-delay:-5s"><path d="M34 42L18 88H82L66 42Z" fill="var(--c)" opacity=".18"/><path d="M32 30Q34 6 50 6T68 30Z" fill="#bff6ff"/><ellipse cx="50" cy="36" rx="46" ry="14" fill="#8d86c9"/><ellipse cx="50" cy="32" rx="30" ry="7" fill="#c9c4f2"/><g fill="var(--c)"><circle cx="18" cy="38" r="4"/><circle cx="38" cy="44" r="4"/><circle cx="62" cy="44" r="4"/><circle cx="82" cy="38" r="4"/></g></svg><svg class="ufo" aria-hidden="true" viewBox="0 0 100 90" style="left:1%;top:74%;width:4.5rem;--c:#ffd23f;animation-delay:-2s"><path d="M34 42L18 88H82L66 42Z" fill="var(--c)" opacity=".18"/><path d="M32 30Q34 6 50 6T68 30Z" fill="#bff6ff"/><ellipse cx="50" cy="36" rx="46" ry="14" fill="#8d86c9"/><ellipse cx="50" cy="32" rx="30" ry="7" fill="#c9c4f2"/><g fill="var(--c)"><circle cx="18" cy="38" r="4"/><circle cx="38" cy="44" r="4"/><circle cx="62" cy="44" r="4"/><circle cx="82" cy="38" r="4"/></g></svg><svg class="ufo" aria-hidden="true" viewBox="0 0 100 90" style="left:78%;top:72%;width:5.5rem;--c:#22e6f0;animation-delay:-6s"><path d="M34 42L18 88H82L66 42Z" fill="var(--c)" opacity=".18"/><path d="M32 30Q34 6 50 6T68 30Z" fill="#bff6ff"/><ellipse cx="50" cy="36" rx="46" ry="14" fill="#8d86c9"/><ellipse cx="50" cy="32" rx="30" ry="7" fill="#c9c4f2"/><g fill="var(--c)"><circle cx="18" cy="38" r="4"/><circle cx="38" cy="44" r="4"/><circle cx="62" cy="44" r="4"/><circle cx="82" cy="38" r="4"/></g></svg><svg class="ufo" aria-hidden="true" viewBox="0 0 100 90" style="left:82%;top:35%;width:3.5rem;--c:#7dff8a;animation-delay:-1s"><path d="M34 42L18 88H82L66 42Z" fill="var(--c)" opacity=".18"/><path d="M32 30Q34 6 50 6T68 30Z" fill="#bff6ff"/><ellipse cx="50" cy="36" rx="46" ry="14" fill="#8d86c9"/><ellipse cx="50" cy="32" rx="30" ry="7" fill="#c9c4f2"/><g fill="var(--c)"><circle cx="18" cy="38" r="4"/><circle cx="38" cy="44" r="4"/><circle cx="62" cy="44" r="4"/><circle cx="82" cy="38" r="4"/></g></svg>
+<form id="login">
+<h2>Identify yourself</h2>
+<input id="user" placeholder="Your-ID" aria-label="Your-ID" autocomplete="off" autocapitalize="none" required>
+<span class="pw"><input id="pass" type="password" placeholder="Secret key" aria-label="Secret key" autocomplete="off" required><span id="aliens" aria-hidden="true"></span></span>
+<button>Enter the city</button>
+</form>
+<div id="bad" hidden>
+<p id="say" role="alert"></p>
+<svg viewBox="0 0 120 120" aria-hidden="true">
+<path d="M8 120Q14 84 60 84T112 120Z" fill="#3b0d57"/>
+<ellipse class="face" cx="60" cy="56" rx="34" ry="40" fill="#b9d98a"/>
+<path d="M24 46Q22 6 62 10T96 46Q78 26 60 32T24 46Z" fill="#111"/>
+<path id="brow2" d="M32 46L52 46" stroke="#111" stroke-width="5"/>
+<path id="brow" d="M68 46L88 46" stroke="#111" stroke-width="5"/>
+<circle cx="43" cy="56" r="4"/><circle cx="77" cy="56" r="4"/>
+<path class="calm" d="M46 78Q60 72 76 76" stroke="#111" stroke-width="3" fill="none"/>
+<path class="rage" d="M44 84Q60 66 76 84ZM52 77V84M60 75V84M68 77V84" fill="#fff" stroke="#111" stroke-width="2.5"/>
+</svg>
+</div>
+</div>
+<div id="hello" role="status"></div>
+<main>
+<button type="button" id="logout">Log out</button>
+<h1 id="title"></h1>
+<p id="sum"></p>
+<div id="week"></div>
+<nav><button id="prev">Earlier week</button><button id="today">Go to today</button><button id="next">Later week</button></nav>
+<form id="form"><input type="text" id="text" placeholder="What needs doing?" aria-label="New task" maxlength="200" required><button>Add task</button></form>
+<ul id="list"></ul>
+<div id="msg" role="status"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), KEY='daily-tasks-v1';
+let data={}, canSave=true;
+try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){canSave=false}
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+let sel=shift(new Date(),0);
+function save(){
+  try{if(!canSave)throw 0;localStorage.setItem(KEY,JSON.stringify(data));$('msg').textContent=''}
+  catch(e){$('msg').textContent='Changes aren’t being saved in this view.'}
+}
+function render(){
+  const k=key(sel), tasks=data[k]||[], done=tasks.filter(t=>t.done).length;
+  $('title').textContent=k===key(new Date())?'Today':sel.toLocaleDateString('en-IN',{weekday:'long'});
+  $('sum').textContent=sel.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+(tasks.length?`, ${done} of ${tasks.length} tasks done`+(done===tasks.length?'. All clear!':''):', no tasks yet');
+  $('week').replaceChildren();
+  const start=shift(sel,-((sel.getDay()+6)%7));
+  for(let i=0;i<7;i++){
+    const d=shift(start,i), t=data[key(d)]||[], b=document.createElement('button');
+    b.innerHTML=d.toLocaleDateString('en-IN',{weekday:'short'})+'<b>'+d.getDate()+'</b>';
+    b.style.setProperty('--p',(t.length?100*t.filter(x=>x.done).length/t.length:0)+'%');
+    if(key(d)===k)b.setAttribute('aria-current','date');
+    b.onclick=()=>{sel=d;render()};
+    $('week').append(b);
+  }
+  $('list').replaceChildren(...tasks.map((t,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML='<label><input type="checkbox"><span></span></label><button>Delete</button>';
+    li.querySelector('span').textContent=t.text;
+    const c=li.querySelector('input');c.checked=t.done;
+    c.onchange=()=>{t.done=c.checked;save();render()};
+    li.querySelector('button').onclick=()=>{tasks.splice(i,1);save();render()};
+    return li;
+  }));
+}
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const text=$('text').value.trim();if(!text)return;
+  (data[key(sel)]||=[]).push({text,done:false});
+  $('text').value='';save();render();
+};
+$('prev').onclick=()=>{sel=shift(sel,-7);render()};
+$('next').onclick=()=>{sel=shift(sel,7);render()};
+$('today').onclick=()=>{sel=shift(new Date(),0);render()};
+render();
+let fails=0;
+const main=document.querySelector('main');main.inert=true;
+$('pass').oninput=()=>{$('aliens').textContent='👽'.repeat(Math.min($('pass').value.length,10))};
+$('login').onsubmit=e=>{
+  e.preventDefault();
+  if($('user').value.trim().toLowerCase()==='krishna'&&$('pass').value==='chitti'){
+    $('gate').hidden=true;main.inert=false;
+    $('hello').textContent='Welcome to the city, hero';
+    setTimeout(()=>{$('hello').textContent=''},2500);
+    return;
+  }
+  fails++;
+  $('bad').hidden=false;
+  $('bad').className=fails>2?'angry':'raise';
+  $('say').textContent=fails>2?'Are you sure you are one of us?':'Ok, try again sir';
+  $('pass').value='';$('aliens').textContent='';
+};
+$('logout').onclick=()=>{
+  fails=0;$('login').reset();$('aliens').textContent='';
+  $('bad').hidden=true;$('hello').textContent='';
+  main.inert=true;$('gate').hidden=false;$('user').focus();
+};
+</script>
+</body>
+</html>
